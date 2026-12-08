@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GAIN 2027 Workshop</title>
+<meta name="claude:search" content="Website for the Fourth IEEE/IFIP Workshop on Generative AI for Network Management (GAIN 2027), held with NOMS 2027. Visitors read the call for papers, topics of interest, important dates, submission rules, organizers and venue. A one-page academic workshop site with a network-graph illustration and section navigation.">
+<meta name="description" content="Fourth IEEE/IFIP Workshop on Generative AI for Network Management (GAIN 2027), co-located with IEEE/IFIP NOMS 2027, Montréal, Canada.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: formal, calm, academic call for papers; facts first.
+   IDEA: a printed conference CfP leaflet, set like a journal page.
+   PICTURE: a network topology where some nodes and links are "generated" (dashed, ultramarine) by an agent.
+   COLOUR and TYPE: white, ink #14110f, ultramarine #1d2bd8, cool grey; Spectral titles + Inter body.
+   LAYOUT: full-width ultramarine hero with the drawing, sticky section links, one reading column with wide tables. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0d0e18);--ink:light-dark(#14110f,#e9e9f2);--mute:light-dark(#5b5d68,#a3a6b8);
+--blue:light-dark(#1d2bd8,#8d97ff);--hero:light-dark(#1d2bd8,#141a6e);--heroink:#ffffff;
+--line:light-dark(#e3e4ea,#262838);--soft:light-dark(#f4f5f9,#151726);--tbd:light-dark(#fff3b0,#4a4214);--tbdink:light-dark(#5a4a00,#ffe98a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:var(--blue);text-underline-offset:3px}
+h1,h2,h3{font-family:Spectral,Georgia,serif;font-weight:600;line-height:1.08;text-wrap:balance;margin:0}
+h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:18px}
+h3{font-size:21px;margin:0 0 8px}
+h2.sub{font-size:clamp(24px,2.6vw,30px);margin:48px 0 10px}
+p{margin:0 0 14px;max-width:70ch}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.col{max-width:860px}
+/* hero */
+.hero{background:var(--hero);color:var(--heroink)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.kicker{font-size:15px;opacity:.85;margin-bottom:14px}
+.hero h1{font-size:clamp(34px,4.6vw,52px);margin-bottom:18px}
+.hero h1 small{display:block;font-size:.5em;font-weight:500;margin-top:12px;opacity:.9}
+.theme{font-size:17px;max-width:46ch;margin:0;opacity:.95}
+.facts{display:flex;flex-wrap:wrap;gap:10px 22px;margin:22px 0 26px;font-size:15.5px}
+.facts b{display:block;font-weight:600;font-size:13px;opacity:.75;font-weight:500}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:6px;font-weight:600;text-decoration:none;background:#fff;color:#1d2bd8}
+.btn.ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.7)}
+.btn:focus-visible,.nav a:focus-visible{outline:3px solid #ffd84d;outline-offset:2px}
+.fig{position:relative;min-height:340px;aspect-ratio:5/4}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+/* nav */
+.nav{background:var(--bg);border-bottom:1px solid var(--line);z-index:5}
+@media(min-width:900px){.nav{position:sticky;top:0}}
+.nav .wrap{display:flex;gap:4px;overflow-x:auto;padding:0 max(5vw,16px)}
+.nav a{flex:none;display:flex;align-items:center;min-height:52px;padding:0 12px;color:var(--ink);text-decoration:none;font-size:15px;font-weight:500;border-bottom:2px solid transparent}
+.nav a:hover{border-color:var(--blue);color:var(--blue)}
+section+section{border-top:1px solid var(--line)}
+.alt{background:var(--soft)}
+/* topics */
+.topics{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:28px 36px;margin-top:10px}
+.topics ul{margin:0;padding-left:18px;color:var(--ink)}
+.topics li{margin-bottom:6px}
+.topics h3{color:var(--blue)}
+/* dates */
+table{border-collapse:collapse;width:100%;max-width:860px}
+td,th{text-align:left;padding:14px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--mute);font-weight:500}
+td.d{white-space:nowrap;font-weight:600;width:14em}
+.tbd{background:var(--tbd);color:var(--tbdink);padding:1px 6px;border-radius:4px;font-weight:500;font-size:.92em;white-space:nowrap}
+.note{font-size:14px;color:var(--mute);margin-top:12px}
+/* people */
+.people{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:22px;margin:8px 0 28px}
+.person{padding:18px 0;border-top:2px solid var(--ink)}
+.person b{display:block;font-size:17px}
+.person span{color:var(--mute);font-size:15px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:28px 48px}
+ul.tpc{columns:2 320px;column-gap:48px;padding:0;margin:8px 0 0;list-style:none}ul.tpc li{break-inside:avoid;padding:6px 0;border-bottom:1px solid var(--line);font-size:15.5px}ul.tpc b{font-weight:600}
+ul.plain{list-style:none;padding:0;margin:0}ul.plain li{padding:8px 0;border-bottom:1px solid var(--line)}
+footer{background:var(--hero);color:#fff;font-size:14.5px}
+footer a{color:#fff}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.fig{min-height:260px;order:2}}
+@media(max-width:600px){table{font-size:14px}td.d{width:auto;white-space:normal}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pulse{display:none}}
+</style>
+</head>
+<body>
+
+<header class="hero band" id="top">
+  <div class="wrap">
+    <div>
+      <div class="kicker">IEEE/IFIP NOMS 2027 Workshop</div>
+      <h1>GAIN 2027<small>Fourth IEEE/IFIP Workshop on Generative AI for Network Management</small></h1>
+      <p class="theme">This year's theme: <strong>Trustworthy agentic and generative AI systems for network management</strong></p>
+      <div class="facts">
+        <div><b>Where</b>Montréal, Quebec, Canada</div>
+        <div><b>Host conference</b>NOMS 2027, 10–14 May 2027</div>
+        <div><b>Workshop day</b><span class="tbd">To be announced</span></div>
+        <div><b>Paper deadline</b>17 January 2027</div>
+      </div>
+      <div class="btns">
+        <a class="btn" href="#cfp">Call for papers</a>
+        <a class="btn ghost" href="#submission">How to submit</a>
+      </div>
+    </div>
+    <div class="fig" aria-hidden="true">
+      <svg viewBox="0 0 500 400" role="img">
+        <defs>
+          <radialGradient id="g" cx="40%" cy="35%"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#c9cdfb"/></radialGradient>
+          <symbol id="n" viewBox="-20 -20 40 40" overflow="visible"><ellipse cx="2" cy="6" rx="15" ry="5" fill="#000" opacity=".18"/><circle r="14" fill="url(#g)"/><circle r="14" fill="none" stroke="#fff" stroke-width="2"/></symbol>
+        </defs>
+        <g stroke="#ffffff" stroke-opacity=".55" stroke-width="2.5" fill="none">
+          <path d="M70 90 L190 60 L320 100 L430 70"/><path d="M70 90 L110 220 L230 200 L190 60"/><path d="M230 200 L320 100 L400 210"/>
+          <path d="M110 220 L170 330 L300 320 L400 210 L430 70"/><path d="M230 200 L300 320"/>
+        </g>
+        <g stroke="#ffd84d" stroke-width="2.5" stroke-dasharray="7 7" fill="none">
+          <path d="M70 90 L230 200"/><path d="M170 330 L400 210"/><path d="M190 60 L400 210"/>
+        </g>
+        <g class="pulse" fill="#ffd84d">
+          <circle r="5"><animateMotion dur="3.2s" repeatCount="indefinite" path="M70 90 L230 200"/></circle>
+          <circle r="5"><animateMotion dur="4s" repeatCount="indefinite" path="M170 330 L400 210"/></circle>
+          <circle r="5"><animateMotion dur="3.6s" repeatCount="indefinite" path="M190 60 L400 210"/></circle>
+        </g>
+        <g>
+          <use href="#n" x="50" y="70" width="40" height="40"/><use href="#n" x="170" y="40" width="40" height="40"/>
+          <use href="#n" x="300" y="80" width="40" height="40"/><use href="#n" x="410" y="50" width="40" height="40"/>
+          <use href="#n" x="90" y="200" width="40" height="40"/><use href="#n" x="380" y="190" width="40" height="40"/>
+          <use href="#n" x="150" y="310" width="40" height="40"/><use href="#n" x="280" y="300" width="40" height="40"/>
+        </g>
+        <g transform="translate(230 200)">
+          <ellipse cx="3" cy="12" rx="34" ry="9" fill="#000" opacity=".2"/>
+          <circle r="30" fill="#ffd84d"/><circle r="30" fill="none" stroke="#fff" stroke-width="3"/>
+          <path d="M-12 -2 l12 -12 l12 12 l-12 12z" fill="#1d2bd8"/><circle r="4" fill="#fff"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<nav class="nav" aria-label="Sections">
+  <div class="wrap scroll">
+    <a href="#cfp">Call for papers</a><a href="#topics">Topics</a><a href="#dates">Important dates</a>
+    <a href="#submission">Submission</a><a href="#program">Program</a><a href="#organizers">Organizers</a>
+    <a href="#venue">Venue</a><a href="#past">Past editions</a><a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<main>
+<section class="band" id="cfp"><div class="wrap col">
+  <h2>Call for papers</h2>
+  <p>The fourth edition of GAIN deepens the agentic shift in network operations, where multiple AI agents become the norm for autonomous and trusted network management, with the human oversight this requires. Developing, deploying and optimising generative and agentic AI, for example in next-generation radio access networks or other critical network infrastructure, takes a joint understanding of AI, networking, cybersecurity and operations research.</p>
+  <p>Generative and agentic AI have emerged as breakthrough techniques for intelligent and autonomous network management, and their main capabilities are increasingly understood. The research challenge is therefore shifting to whether these technologies can be allowed to operate reliably, securely and trustworthily on live networks, with minimal human-in-the-loop engagement.</p>
+  <p>Supporting this shift needs a better understanding of fundamental concepts, such as how swarms of agents or LLMs can integrate their intelligence, and how neuro-symbolic AI can handle network management information and policies. It also needs more shared practical experience of using generative and agentic AI in network and service management, including their operation, security and vulnerabilities.</p>
+  <p>GAIN 2027 brings together researchers and industry practitioners from networking, artificial intelligence, cybersecurity and operations research, as a place where fundamental research meets practical experience. It welcomes both scientific and industrial contributions. The workshop is held in conjunction with <a href="https://noms2027.ieee-noms.org/">IEEE/IFIP NOMS 2027</a>, 10–14 May 2027 in Montréal, Canada.</p>
+</div></section>
+
+<section class="band alt" id="topics"><div class="wrap">
+  <h2>Topics of interest</h2>
+  <p>Topics include, but are not limited to, the following, organised along the FCAPS model of network management.</p>
+  <div class="topics">
+    <div><h3>Fault management</h3><ul><li>Predictive maintenance: generative AI for proactive network management</li><li>Network troubleshooting with generative AI, including root cause analysis and resolution</li><li>Efficient monitoring of network resources with generative AI</li></ul></div>
+    <div><h3>Configuration management</h3><ul><li>Network configuration automation with generative AI</li><li>Automated network design and deployment with generative AI</li><li>Generative AI for traffic management and traffic engineering</li></ul></div>
+    <div><h3>Accounting</h3><ul><li>Ethical considerations: privacy and security in AI-based network management</li><li>Fairness between network users through generative AI for resource allocation</li></ul></div>
+    <div><h3>Performance</h3><ul><li>Network optimisation with generative algorithms</li><li>Dynamic resource allocation with generative AI</li><li>Efficient network data analysis with generative AI</li></ul></div>
+    <div><h3>Security</h3><ul><li>AI-based security protocols for next-generation networks</li><li>Anomaly detection and response</li></ul></div>
+    <div><h3>Use cases</h3><ul><li>Generative AI for intent-based networking</li><li>Generative AI for managing IoT, wireless and RAN, or core networks</li><li>Core, edge and near-the-edge cloud networking</li></ul></div>
+    <div><h3>General</h3><ul><li>Prompt engineering for network management with LLMs</li><li>Robustness and reliability, including benchmarks and datasets</li><li>Scalability, orchestration, testing and validation</li><li>Systems and implementations of generative AI for network management</li></ul></div>
+  </div>
+  <h2 class="sub">Focus topics for 2027</h2>
+  <p>Beyond the FCAPS structure, this edition especially invites work on trustworthy agentic network management.</p>
+  <div class="topics">
+    <div><h3>Trustworthy, assured closed-loop management</h3><ul><li>Guardrails and remediation plans for non-deterministic agents</li><li>Formal verification, intent-conformance checking, digital twins and sandboxing</li><li>Neuro-symbolic design</li></ul></div>
+    <div><h3>Attack surface of LLMs and agents</h3><ul><li>Authentication, authorisation and privileges</li><li>Trust relationships and trustworthiness of data (logs, telemetry, tickets, device banners)</li><li>Prompt injection</li><li>Tool and model supply chain, and audit trails</li><li>Cross-domain attacks on IT/OT systems and critical infrastructure</li></ul></div>
+    <div><h3>Multi-agent coordination and knowledge integration</h3><ul><li>Agents and agent swarms for RAN, transport, core and security</li><li>Coordinating LLMs and agents within or across management domains: competing objectives, conflicts and oscillations</li><li>Cross-domain and cross-operator agent negotiation and trust models</li><li>Standardisation in 3GPP, ETSI, TM Forum and IETF/IRTF</li></ul></div>
+    <div><h3>Operational needs, timescales and costs</h3><ul><li>Energy-efficient LLM inference</li><li>LLMs for fast control loops</li><li>Dynamic task allocation among LLMs and agents: fast or slow reasoning, small or large models, edge or cloud</li></ul></div>
+    <div><h3>Grounding and trustworthy data and models</h3><ul><li>Data poisoning</li><li>Telecom-specific foundation models</li><li>Open datasets and realistic benchmarks</li></ul></div>
+    <div><h3>Accountability and regulation</h3><ul><li>Liability and meaningful human oversight</li><li>Traceability of an agent's decision after an incident</li><li>High-risk use in networks and critical infrastructure, including the EU AI Act, NIS and CRA</li></ul></div>
+  </div>
+</div></section>
+
+<section class="band" id="dates"><div class="wrap">
+  <h2>Important dates</h2>
+  <table class="stack">
+    <thead><tr><th>Date</th><th>Milestone</th></tr></thead>
+    <tbody>
+      <tr><td class="d">17 January 2027</td><td>Paper submission deadline</td></tr>
+      <tr><td class="d">28 February 2027</td><td>Notification of acceptance</td></tr>
+      <tr><td class="d">14 March 2027</td><td>Final camera-ready papers</td></tr>
+      <tr><td class="d"><span class="tbd">To be announced</span></td><td>Workshop day, during NOMS 2027 (10–14 May 2027)</td></tr>
+    </tbody>
+  </table>
+  <p class="note">All deadlines are 23:59 Anywhere on Earth (AoE) unless stated otherwise.</p>
+</div></section>
+
+<section class="band alt" id="submission"><div class="wrap col">
+  <h2>Paper submission</h2>
+  <p>The workshop accepts <strong>long papers</strong> of up to eight pages and <strong>short papers</strong> of up to six pages, in both cases excluding references. Please mark your paper as long or short when you submit it.</p>
+  <p>Papers must be written in English, be original, and must not be published or under review elsewhere. Use the IEEE conference double-column format; templates are available from the <a href="https://www.ieee.org/conferences/publishing/templates.html">IEEE conference templates page</a>. Submit as PDF.</p>
+  <p>All submissions are peer-reviewed. Accepted and presented papers will be published in the NOMS 2027 workshop proceedings and submitted to IEEE Xplore. At least one author of each accepted paper must register for the conference and present the paper in person.</p>
+  <p><a class="btn" style="background:var(--blue);color:#fff" href="https://noms2027.ieee-noms.org/">Submit through the NOMS 2027 website</a></p>
+</div></section>
+
+<section class="band" id="program"><div class="wrap col">
+  <h2>Program</h2>
+  <p>GAIN 2027 is planned as a single-track half-day workshop, extended to a full day if the number of contributions calls for it. It will include one or two keynotes or lightning talks, from academia and from industry, several technical paper sessions, and a community round table where speakers and audience discuss open questions beyond the individual papers.</p><p>The detailed program will be published here after notification of acceptance.</p>
+  <p><span class="tbd">Program to be announced</span></p>
+</div></section>
+
+<section class="band alt" id="organizers"><div class="wrap">
+  <h2>Organizers</h2>
+  <h3>General co-chairs</h3>
+  <div class="people">
+    <div class="person"><b>Pal Varga</b><span>Budapest University of Technology and Economics, Hungary</span></div>
+    <div class="person"><b>Kurt Tutschku</b><span>Blekinge Institute of Technology, Sweden</span></div>
+    <div class="person"><b>Simon Dahdal</b><span>University of Ferrara, Italy</span></div>
+    <div class="person"><b>Alberto Leon-Garcia</b><span>University of Toronto, Canada</span></div>
+  </div>
+  <h3>Technical program committee</h3>
+  <ul class="tpc"><li><b>James Won-Ki Hong</b>, POSTECH, Korea</li><li><b>Jianguo Ding</b>, Blekinge Institute of Technology, Sweden</li><li><b>Fabrizio Granelli</b>, University of Trento, Italy</li><li><b>Emil Björnson</b>, KTH Royal Institute of Technology, Sweden</li><li><b>Wolfgang John</b>, Ericsson, Sweden</li><li><b>George K. Xilouris</b>, NCSR Demokritos, Greece</li><li><b>Walter Cerroni</b>, University of Bologna, Italy</li><li><b>Flavio Esposito</b>, Saint Louis University, USA</li><li><b>Claes Orsholm</b>, Savantic, Sweden</li><li><b>Miguel De Prado</b>, Bonseyes Community Association, Switzerland</li><li><b>Tapio Frantti</b>, University of Jyväskylä, Finland</li><li><b>Mauro Tortonesi</b>, University of Ferrara, Italy</li><li><b>Nur Zincir-Heywood</b>, Dalhousie University, Canada</li><li><b>István Gódor</b>, Ericsson, Hungary</li><li><b>Balázs Sonkoly</b>, Budapest University of Technology and Economics, Hungary</li><li><b>Toufik Ahmed</b>, University of Bordeaux, France</li><li><b>Alexander Clemm</b>, Futurewei Technologies, USA</li><li><b>Jérôme François</b>, University of Luxembourg, Luxembourg</li><li><b>Laurent Ciavaglia</b>, Nokia, France</li><li><b>Sadi Alawadi</b>, Blekinge Institute of Technology, Sweden</li><li><b>Adrian Pekar</b>, Budapest University of Technology and Economics, Hungary</li><li><b>Mohamed Faten Zhani</b>, University of Sousse, Tunisia</li><li><b>Ashima Chawla</b>, Ericsson, Ireland</li><li><b>Kristina Dzeparoska</b>, University of Toronto, Canada</li><li><b>Chafika Benzaid</b>, University of Science and Technology Houari Boumediene, Algeria</li><li><b>Jen-Jee Chen</b>, National Yang Ming Chiao Tung University, Taiwan</li><li><b>Yuncheng Zhu</b>, Google, Japan</li><li><b>Deval Bhamare</b>, Samsung Research, UK</li></ul>
+</div></section>
+
+<section class="band" id="venue"><div class="wrap col">
+  <h2>Venue</h2>
+  <p>GAIN 2027 takes place as part of the <a href="https://noms2027.ieee-noms.org/">2027 IEEE/IFIP Network Operations and Management Symposium (NOMS 2027)</a>, 10–14 May 2027 in Montréal, Quebec, Canada. Registration, travel and accommodation information is provided on the NOMS 2027 website.</p>
+  <p>Room and time slot: <span class="tbd">To be announced</span></p>
+</div></section>
+
+<section class="band alt" id="past"><div class="wrap col">
+  <h2>Past editions</h2>
+  <ul class="plain">
+    <li><a href="https://sites.google.com/view/3nd-ieee-ifip-noms-gain-ws/startseite">GAIN 2026</a>, third edition, at NOMS 2026 in Rome, Italy</li>
+    <li>GAIN 2025, second edition, at NOMS 2025 <span class="tbd">link to follow</span></li>
+    <li><a href="https://sites.google.com/view/ieee-ifip-gain24">GAIN 2024</a>, first edition, inaugurated at NOMS 2024</li>
+  </ul>
+</div></section>
+
+<section class="band" id="contact"><div class="wrap">
+  <h2>Contact</h2>
+  <p>Questions about the workshop can be sent to the co-chairs.</p>
+  <div class="cols">
+    <ul class="plain">
+      <li>Pal Varga: <a href="mailto:pvarga@tmit.bme.hu">pvarga@tmit.bme.hu</a></li>
+      <li>Kurt Tutschku: <a href="mailto:ktt@bth.se">ktt@bth.se</a></li>
+      <li>Simon Dahdal: <a href="mailto:simon.dahdal@unife.it">simon.dahdal@unife.it</a></li>
+      <li>Alberto Leon-Garcia: <a href="mailto:alberto.leongarcia@utoronto.ca">alberto.leongarcia@utoronto.ca</a></li>
+    </ul>
+  </div>
+</div></section>
+</main>
+
+<footer class="band">
+  <div class="wrap">GAIN 2027, Fourth IEEE/IFIP Workshop on Generative AI for Network Management, in conjunction with IEEE/IFIP NOMS 2027. <a href="#top">Back to top</a></div>
+</footer>
+
+</body>
+</html>
